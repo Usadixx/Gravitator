@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dgaf27b1jvarx"]
+
+[ext_resource type="Texture2D" uid="uid://degvv8vgjpn3m" path="res://Assets/idle.png" id="1_vwk55"]
+[ext_resource type="Script" uid="uid://de83ypgpulya6" path="res://Scripts/Character/character.gd" id="1_wn3yd"]
+[ext_resource type="Script" uid="uid://m2n7jpesk2ul" path="res://Scripts/StateMachine/state_machine.gd" id="2_isa4f"]
+[ext_resource type="Script" uid="uid://nhb6wku7780u" path="res://Scripts/StateMachine/states/idle.gd" id="4_wn3yd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vwk55")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
+radius = 2.0
+height = 9.25
+
+[node name="Character" type="CharacterBody2D" unique_id=1014948947]
+script = ExtResource("1_wn3yd")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"idle"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
+shape = SubResource("CapsuleShape2D_57qmd")
+debug_color = Color(0.3925731, 0.5197111, 0.8497754, 0.41960785)
+
+[node name="StateMachine" type="Node" parent="." unique_id=53573733 node_paths=PackedStringArray("character")]
+script = ExtResource("2_isa4f")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://m2n7jpesk2ul"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669]
+script = ExtResource("4_wn3yd")
