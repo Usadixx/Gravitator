@@ -3,12 +3,46 @@
 [ext_resource type="Texture2D" uid="uid://degvv8vgjpn3m" path="res://Assets/idle.png" id="1_vwk55"]
 [ext_resource type="Script" uid="uid://de83ypgpulya6" path="res://Scripts/Character/character.gd" id="1_wn3yd"]
 [ext_resource type="Script" uid="uid://m2n7jpesk2ul" path="res://Scripts/StateMachine/state_machine.gd" id="2_isa4f"]
+[ext_resource type="Texture2D" uid="uid://cqne4co5y0e4c" path="res://Assets/dash.png" id="2_ysx61"]
 [ext_resource type="Script" uid="uid://nhb6wku7780u" path="res://Scripts/StateMachine/states/idle.gd" id="4_wn3yd"]
 [ext_resource type="Script" uid="uid://btkr40ooox6ik" path="res://Scripts/StateMachine/states/move.gd" id="5_v2un5"]
 [ext_resource type="Script" uid="uid://dvutuocgp2v2p" path="res://Scripts/StateMachine/states/jump.gd" id="6_8trwl"]
+[ext_resource type="Script" uid="uid://cv1e081fiynyt" path="res://Scripts/StateMachine/states/fall.gd" id="7_w164h"]
+[ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scenes/Character/dash.gd" id="8_v73fc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lr6rh"]
+atlas = ExtResource("2_ysx61")
+region = Rect2(0, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h82ei"]
+atlas = ExtResource("2_ysx61")
+region = Rect2(9, 0, 9, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns4aq"]
+atlas = ExtResource("2_ysx61")
+region = Rect2(18, 0, 9, 9)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lr6rh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h82ei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ns4aq")
+}],
+"loop": 1,
+"name": &"dash",
+"speed": 15.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"fall",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_vwk55")
@@ -45,16 +79,19 @@ floor_max_angle = 1.553343
 floor_snap_length = 6.0
 script = ExtResource("1_wn3yd")
 Speed = 150.0
-Acceleration = 200.0
-AirAcceleration = 200.0
-Friction = 700.0
+Acceleration = 800.0
+AirAcceleration = 850.0
+AirFriction = 400.0
+Friction = 1000.0
 Gravity = 350.0
 JumpVelocity = 150.0
-JumpAmount = 2
+DashSpeed = 300.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"move"
+animation = &"dash"
+frame = 1
+frame_progress = 0.55643535
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
 shape = SubResource("CapsuleShape2D_57qmd")
@@ -67,17 +104,32 @@ animator = NodePath("../Sprite")
 starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://m2n7jpesk2ul"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("4_wn3yd")
 Jump = NodePath("../Jump")
+Action = NodePath("../Dash")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("5_v2un5")
 Jump = NodePath("../Jump")
+Action = NodePath("../Dash")
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("6_8trwl")
 Jump = NodePath(".")
+Action = NodePath("../Dash")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1730593150 node_paths=PackedStringArray("Jump", "Action")]
+script = ExtResource("7_w164h")
+Jump = NodePath("../Jump")
+Action = NodePath("../Dash")
+
+[node name="Dash" type="Node" parent="StateMachine" unique_id=77096016 node_paths=PackedStringArray("Duration")]
+script = ExtResource("8_v73fc")
+Duration = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="StateMachine/Dash" unique_id=156918613]
+one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2109032523]
 
@@ -87,3 +139,5 @@ offset_top = -29.0
 offset_right = 23.0
 offset_bottom = -6.0
 text = "s"
+
+[connection signal="timeout" from="StateMachine/Dash/Timer" to="StateMachine/Dash" method="_on_dash_timeout"]
