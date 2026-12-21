@@ -1,6 +1,9 @@
 extends Node
 class_name State
 
+@export var Jump : State
+@export var Action : State
+
 @warning_ignore("unused_signal")
 signal transition_to(string : String)
 
@@ -11,5 +14,14 @@ var animator : AnimatedSprite2D
 func enter() -> void: pass
 func exit() -> void: pass
 func update(_delta : float) -> void: pass
-func physics_process(_delta: float) -> void: pass
-func handle_input(_event : InputEvent) -> void: pass
+func physics_update(_delta: float) -> void: pass
+func handle_input(event : InputEvent) -> void: basic_states(event)
+
+func basic_states(event : InputEvent):
+	if event.is_action_pressed("jump") and Jump and character.jumps > 0: transition_to.emit(Jump.name)
+	if event.is_action_pressed("action") and Action: transition_to.emit(Action.name)
+
+func check_floor():
+	character.jumps = character.JumpAmount
+	if character.dir != 0: transition_to.emit("move")
+	else: transition_to.emit("idle")

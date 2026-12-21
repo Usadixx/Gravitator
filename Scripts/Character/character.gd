@@ -2,18 +2,21 @@ extends CharacterBody2D
 class_name Character
 
 @export_category("Stats")
-@export var Speed : float = 300
-@export var Acceleration : float = 400
-@export var Friction : float = 750
-@export var Gravity : float = 500
-@export var JumpVelocity : float = 300
+@export var Speed : float = 0
+@export var Acceleration : float = 0
+@export var AirAcceleration : float = 0
+@export var Friction : float = 0
+@export var Gravity : float = 0
+@export var JumpVelocity : float = 0
+@export var JumpAmount : int = 1
 
 var can_move : bool = true
 
+var jumps : int = 1
 var dir : int = 1
 
 func _ready() -> void:
-	pass
+	jumps = JumpAmount
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor(): apply_gravity(delta)
@@ -22,7 +25,7 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if !can_move: return
 	var input_dir := Input.get_axis("left", "right")
-	dir = int(input_dir)
+	dir = sign(input_dir)
 
 func apply_gravity(delta : float):
 	velocity.y += Gravity * delta

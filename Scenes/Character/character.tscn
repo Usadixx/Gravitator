@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://m2n7jpesk2ul" path="res://Scripts/StateMachine/state_machine.gd" id="2_isa4f"]
 [ext_resource type="Script" uid="uid://nhb6wku7780u" path="res://Scripts/StateMachine/states/idle.gd" id="4_wn3yd"]
 [ext_resource type="Script" uid="uid://btkr40ooox6ik" path="res://Scripts/StateMachine/states/move.gd" id="5_v2un5"]
+[ext_resource type="Script" uid="uid://dvutuocgp2v2p" path="res://Scripts/StateMachine/states/jump.gd" id="6_8trwl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -16,9 +17,20 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vwk55")
+}],
 "loop": 1,
-"name": &"walk",
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vwk55")
+}],
+"loop": 1,
+"name": &"move",
 "speed": 5.0
 }]
 
@@ -27,23 +39,51 @@ radius = 2.0
 height = 9.25
 
 [node name="Character" type="CharacterBody2D" unique_id=1014948947]
+collision_layer = 2
+floor_constant_speed = true
+floor_max_angle = 1.553343
+floor_snap_length = 6.0
 script = ExtResource("1_wn3yd")
+Speed = 150.0
+Acceleration = 200.0
+AirAcceleration = 200.0
+Friction = 700.0
+Gravity = 350.0
+JumpVelocity = 150.0
+JumpAmount = 2
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"walk"
+animation = &"move"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
 shape = SubResource("CapsuleShape2D_57qmd")
 debug_color = Color(0.3925731, 0.5197111, 0.8497754, 0.41960785)
 
-[node name="StateMachine" type="Node" parent="." unique_id=53573733 node_paths=PackedStringArray("character")]
+[node name="StateMachine" type="Node" parent="." unique_id=53573733 node_paths=PackedStringArray("character", "animator", "starting_state")]
 script = ExtResource("2_isa4f")
 character = NodePath("..")
+animator = NodePath("../Sprite")
+starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://m2n7jpesk2ul"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump")]
 script = ExtResource("4_wn3yd")
+Jump = NodePath("../Jump")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump")]
 script = ExtResource("5_v2un5")
+Jump = NodePath("../Jump")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump")]
+script = ExtResource("6_8trwl")
+Jump = NodePath(".")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2109032523]
+
+[node name="Label" type="Label" parent="." unique_id=488375696]
+offset_left = -17.0
+offset_top = -29.0
+offset_right = 23.0
+offset_bottom = -6.0
+text = "s"
