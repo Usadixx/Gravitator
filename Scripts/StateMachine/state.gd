@@ -23,5 +23,8 @@ func basic_states(event : InputEvent):
 
 func check_floor():
 	character.jumps = character.JumpAmount
-	if character.dir != 0: transition_to.emit("move")
-	else: transition_to.emit("idle")
+	if character.is_on_floor():
+		if character.dir != 0: transition_to.emit("move")
+		else: transition_to.emit("idle")
+	else:
+		transition_to.emit("fall")

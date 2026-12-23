@@ -5,6 +5,6 @@ func enter() -> void:
 
 func physics_update(_delta: float) -> void:
 	if character.dir == 0:
-		character.velocity.x = move_toward(character.velocity.x, 0, character.Friction * _delta)
+		character.velocity = character.velocity.move_toward(character.velocity.slide(character.right_dir), character.Friction * _delta)
 	else:
 		transition_to.emit("move")

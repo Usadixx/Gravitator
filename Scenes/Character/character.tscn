@@ -3,42 +3,41 @@
 [ext_resource type="Texture2D" uid="uid://degvv8vgjpn3m" path="res://Assets/idle.png" id="1_vwk55"]
 [ext_resource type="Script" uid="uid://de83ypgpulya6" path="res://Scripts/Character/character.gd" id="1_wn3yd"]
 [ext_resource type="Script" uid="uid://m2n7jpesk2ul" path="res://Scripts/StateMachine/state_machine.gd" id="2_isa4f"]
-[ext_resource type="Texture2D" uid="uid://cqne4co5y0e4c" path="res://Assets/dash.png" id="2_ysx61"]
+[ext_resource type="Texture2D" uid="uid://6dj07dfp7oq3" path="res://Assets/walk.png" id="2_ysx61"]
+[ext_resource type="Texture2D" uid="uid://cnpnffqjsib00" path="res://Assets/jump.png" id="4_lr6rh"]
 [ext_resource type="Script" uid="uid://nhb6wku7780u" path="res://Scripts/StateMachine/states/idle.gd" id="4_wn3yd"]
+[ext_resource type="Texture2D" uid="uid://c41r7yap4pbvv" path="res://Assets/punch.png" id="5_h82ei"]
 [ext_resource type="Script" uid="uid://btkr40ooox6ik" path="res://Scripts/StateMachine/states/move.gd" id="5_v2un5"]
 [ext_resource type="Script" uid="uid://dvutuocgp2v2p" path="res://Scripts/StateMachine/states/jump.gd" id="6_8trwl"]
 [ext_resource type="Script" uid="uid://cv1e081fiynyt" path="res://Scripts/StateMachine/states/fall.gd" id="7_w164h"]
-[ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scenes/Character/dash.gd" id="8_v73fc"]
+[ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scenes/Character/punch.gd" id="8_v73fc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lr6rh"]
 atlas = ExtResource("2_ysx61")
-region = Rect2(0, 0, 9, 9)
+region = Rect2(8, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h82ei"]
-atlas = ExtResource("2_ysx61")
-region = Rect2(9, 0, 9, 9)
+atlas = ExtResource("4_lr6rh")
+region = Rect2(0, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ns4aq"]
 atlas = ExtResource("2_ysx61")
-region = Rect2(18, 0, 9, 9)
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj41f"]
+atlas = ExtResource("2_ysx61")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62gna"]
+atlas = ExtResource("5_h82ei")
+region = Rect2(0, 0, 16, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lr6rh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h82ei")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ns4aq")
 }],
-"loop": 1,
-"name": &"dash",
-"speed": 15.0
-}, {
-"frames": [],
 "loop": 1,
 "name": &"fall",
 "speed": 5.0
@@ -53,7 +52,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_vwk55")
+"texture": SubResource("AtlasTexture_h82ei")
 }],
 "loop": 1,
 "name": &"jump",
@@ -61,10 +60,21 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_vwk55")
+"texture": SubResource("AtlasTexture_ns4aq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bj41f")
 }],
 "loop": 1,
 "name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62gna")
+}],
+"loop": 1,
+"name": &"punch",
 "speed": 5.0
 }]
 
@@ -74,8 +84,8 @@ height = 9.25
 
 [node name="Character" type="CharacterBody2D" unique_id=1014948947]
 collision_layer = 2
+slide_on_ceiling = false
 floor_constant_speed = true
-floor_max_angle = 1.553343
 floor_snap_length = 6.0
 script = ExtResource("1_wn3yd")
 Speed = 150.0
@@ -85,13 +95,12 @@ AirFriction = 400.0
 Friction = 1000.0
 Gravity = 350.0
 JumpVelocity = 150.0
-DashSpeed = 300.0
+PunchSpeed = 350.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
+unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"dash"
-frame = 1
-frame_progress = 0.55643535
+animation = &"idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
 shape = SubResource("CapsuleShape2D_57qmd")
@@ -107,28 +116,29 @@ metadata/_custom_type_script = "uid://m2n7jpesk2ul"
 [node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("4_wn3yd")
 Jump = NodePath("../Jump")
-Action = NodePath("../Dash")
+Action = NodePath("../Punch")
 
 [node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("5_v2un5")
 Jump = NodePath("../Jump")
-Action = NodePath("../Dash")
+Action = NodePath("../Punch")
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("6_8trwl")
 Jump = NodePath(".")
-Action = NodePath("../Dash")
+Action = NodePath("../Punch")
 
 [node name="Fall" type="Node" parent="StateMachine" unique_id=1730593150 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("7_w164h")
 Jump = NodePath("../Jump")
-Action = NodePath("../Dash")
+Action = NodePath("../Punch")
 
-[node name="Dash" type="Node" parent="StateMachine" unique_id=77096016 node_paths=PackedStringArray("Duration")]
+[node name="Punch" type="Node" parent="StateMachine" unique_id=77096016 node_paths=PackedStringArray("Duration")]
 script = ExtResource("8_v73fc")
 Duration = NodePath("Timer")
 
-[node name="Timer" type="Timer" parent="StateMachine/Dash" unique_id=156918613]
+[node name="Timer" type="Timer" parent="StateMachine/Punch" unique_id=156918613]
+wait_time = 0.35
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2109032523]
@@ -140,4 +150,4 @@ offset_right = 23.0
 offset_bottom = -6.0
 text = "s"
 
-[connection signal="timeout" from="StateMachine/Dash/Timer" to="StateMachine/Dash" method="_on_dash_timeout"]
+[connection signal="timeout" from="StateMachine/Punch/Timer" to="StateMachine/Punch" method="_on_dash_timeout"]
