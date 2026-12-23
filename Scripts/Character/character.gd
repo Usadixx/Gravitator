@@ -16,11 +16,12 @@ class_name Character
 
 var can_move : bool = true
 var has_gravity : bool = true
+var can_punch : bool = true
 var gravity_dir : Vector2 = Vector2.DOWN:
 	set(new_dir):
-		gravity_dir = new_dir.normalized().round()
+		gravity_dir = Vector2.from_angle(snapped(new_dir.angle(), PI / 2)).round()
 		up_direction = -gravity_dir
-		right_dir = up_direction.orthogonal()
+		right_dir = -up_direction.orthogonal()
 
 var right_dir : Vector2 = Vector2.RIGHT
 
@@ -32,6 +33,7 @@ func _ready() -> void:
 	jumps = JumpAmount
 
 func _physics_process(delta: float) -> void:
+	print(gravity_dir)
 	sprite.flip_h = face_dir < 0
 	rotation = lerp_angle(rotation, gravity_dir.angle() - PI / 2, 5 * delta)
 	if !is_on_floor() and has_gravity: apply_gravity(delta)
@@ -40,6 +42,8 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if !can_move: return
 	var input_dir := Input.get_axis("left", "right")
+	if gravity_dir.y < 0:
+		input_dir = -input_dir
 	dir = sign(input_dir)
 	if dir != 0: face_dir = dir
 

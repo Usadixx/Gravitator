@@ -2,6 +2,7 @@ extends State
 
 func enter() -> void:
 	animator.play("move")
+	character.can_punch = true
 
 func physics_update(_delta: float) -> void:
 	if character.dir != 0:

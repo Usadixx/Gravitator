@@ -19,7 +19,7 @@ func handle_input(event : InputEvent) -> void: basic_states(event)
 
 func basic_states(event : InputEvent):
 	if event.is_action_pressed("jump") and Jump and character.jumps > 0: transition_to.emit(Jump.name)
-	if event.is_action_pressed("action") and Action: transition_to.emit(Action.name)
+	if event.is_action_pressed("action") and Action and character.can_punch: transition_to.emit(Action.name)
 
 func check_floor():
 	character.jumps = character.JumpAmount

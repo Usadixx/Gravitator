@@ -10,23 +10,16 @@
 [ext_resource type="Script" uid="uid://btkr40ooox6ik" path="res://Scripts/StateMachine/states/move.gd" id="5_v2un5"]
 [ext_resource type="Script" uid="uid://dvutuocgp2v2p" path="res://Scripts/StateMachine/states/jump.gd" id="6_8trwl"]
 [ext_resource type="Script" uid="uid://cv1e081fiynyt" path="res://Scripts/StateMachine/states/fall.gd" id="7_w164h"]
-[ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scenes/Character/punch.gd" id="8_v73fc"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lr6rh"]
-atlas = ExtResource("2_ysx61")
-region = Rect2(8, 0, 8, 8)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h82ei"]
-atlas = ExtResource("4_lr6rh")
-region = Rect2(0, 0, 8, 8)
+[ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scripts/StateMachine/states/punch.gd" id="8_v73fc"]
+[ext_resource type="Script" uid="uid://prxhqmqbg6i6" path="res://Scripts/StateMachine/states/rebound.gd" id="12_ns4aq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ns4aq"]
 atlas = ExtResource("2_ysx61")
 region = Rect2(0, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bj41f"]
-atlas = ExtResource("2_ysx61")
-region = Rect2(8, 0, 8, 8)
+atlas = ExtResource("4_lr6rh")
+region = Rect2(0, 0, 9, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_62gna"]
 atlas = ExtResource("5_h82ei")
@@ -36,7 +29,7 @@ region = Rect2(0, 0, 16, 8)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lr6rh")
+"texture": SubResource("AtlasTexture_ns4aq")
 }],
 "loop": 1,
 "name": &"fall",
@@ -52,7 +45,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_h82ei")
+"texture": SubResource("AtlasTexture_bj41f")
 }],
 "loop": 1,
 "name": &"jump",
@@ -60,14 +53,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ns4aq")
+"texture": ExtResource("1_vwk55")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bj41f")
+"texture": SubResource("AtlasTexture_ns4aq")
 }],
 "loop": 1,
 "name": &"move",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -80,7 +73,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
 radius = 2.0
-height = 9.25
+height = 8.0
 
 [node name="Character" type="CharacterBody2D" unique_id=1014948947]
 collision_layer = 2
@@ -100,7 +93,7 @@ PunchSpeed = 350.0
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"idle"
+animation = &"jump"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
 shape = SubResource("CapsuleShape2D_57qmd")
@@ -113,15 +106,13 @@ animator = NodePath("../Sprite")
 starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://m2n7jpesk2ul"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump", "Action")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump")]
 script = ExtResource("4_wn3yd")
 Jump = NodePath("../Jump")
-Action = NodePath("../Punch")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump", "Action")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump")]
 script = ExtResource("5_v2un5")
 Jump = NodePath("../Jump")
-Action = NodePath("../Punch")
 
 [node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump", "Action")]
 script = ExtResource("6_8trwl")
@@ -140,6 +131,9 @@ Duration = NodePath("Timer")
 [node name="Timer" type="Timer" parent="StateMachine/Punch" unique_id=156918613]
 wait_time = 0.35
 one_shot = true
+
+[node name="Rebound" type="Node" parent="StateMachine" unique_id=255924188]
+script = ExtResource("12_ns4aq")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2109032523]
 
