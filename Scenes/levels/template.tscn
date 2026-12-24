@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://dgaf27b1jvarx" path="res://Scenes/Character/character.tscn" id="1_m5qqs"]
 [ext_resource type="Script" uid="uid://bm64loe18j2lq" path="res://Scripts/template.gd" id="1_y8a4y"]
+[ext_resource type="PackedScene" uid="uid://bb1xpfs7tjvje" path="res://Scenes/main_menu.tscn" id="2_dpwou"]
 [ext_resource type="PackedScene" uid="uid://c7m2ovwasb04y" path="res://Scenes/flag.tscn" id="3_7ojtj"]
-[ext_resource type="PackedScene" uid="uid://rask7dyao78j" path="res://Scenes/spikes.tscn" id="4_yn7sx"]
+[ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="6_d24ly"]
 
 [node name="Template" type="Node2D" unique_id=1840595191]
 script = ExtResource("1_y8a4y")
+next_level = ExtResource("2_dpwou")
 
 [node name="LevelTimer" type="Timer" parent="." unique_id=680318443]
 unique_name_in_owner = true
@@ -34,30 +36,6 @@ position = Vector2(256, 276)
 [node name="Flag" parent="Objects" unique_id=1695842985 instance=ExtResource("3_7ojtj")]
 position = Vector2(272, 48)
 
-[node name="Spikes2" parent="Objects" unique_id=1128806468 instance=ExtResource("4_yn7sx")]
-position = Vector2(140, 276)
-metadata/_scene_painted = true
-
-[node name="Spikes3" parent="Objects" unique_id=1335384006 instance=ExtResource("4_yn7sx")]
-position = Vector2(148, 276)
-metadata/_scene_painted = true
-
-[node name="Spikes4" parent="Objects" unique_id=1106388578 instance=ExtResource("4_yn7sx")]
-position = Vector2(156, 276)
-metadata/_scene_painted = true
-
-[node name="Spikes5" parent="Objects" unique_id=504543759 instance=ExtResource("4_yn7sx")]
-position = Vector2(164, 276)
-metadata/_scene_painted = true
-
-[node name="Spikes6" parent="Objects" unique_id=1494504313 instance=ExtResource("4_yn7sx")]
-position = Vector2(172, 276)
-metadata/_scene_painted = true
-
-[node name="Spikes7" parent="Objects" unique_id=1712714284 instance=ExtResource("4_yn7sx")]
-position = Vector2(180, 276)
-metadata/_scene_painted = true
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550671536]
 
 [node name="Time" type="RichTextLabel" parent="CanvasLayer" unique_id=792675780]
@@ -81,4 +59,24 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="LevelName" type="RichTextLabel" parent="CanvasLayer" unique_id=2087870753]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -71.0
+offset_right = 71.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.16862746, 0.14117648, 0.13333334, 1)
+theme_override_fonts/normal_font = ExtResource("6_d24ly")
+theme_override_font_sizes/normal_font_size = 20
+text = "0 - Template"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="timeout" from="LevelTimer" to="." method="_on_level_timer_timeout"]
+[connection signal="win" from="Objects/Flag" to="." method="_on_flag_win"]

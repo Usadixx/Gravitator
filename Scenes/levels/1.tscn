@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://xyglv5lbu6nm"]
+
+[ext_resource type="PackedScene" uid="uid://7snpkg7il048" path="res://Scenes/levels/template.tscn" id="1_4mfum"]
+[ext_resource type="PackedScene" uid="uid://beej28jo04bhg" path="res://Scenes/levels/2.tscn" id="2_2w0s2"]
+[ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="3_4l587"]
+
+[node name="1" unique_id=1840595191 instance=ExtResource("1_4mfum")]
+level_name = "1 - Getting Started"
+next_level = ExtResource("2_2w0s2")
+
+[node name="LevelTimer" parent="." index="0" unique_id=680318443]
+wait_time = 0.001
+autostart = false
+
+[node name="Level" parent="." index="1" unique_id=1371131098]
+polygon = PackedVector2Array(320, 0, 320, 320, 0, 320, 0, 0, 288, 0, 288, 32, 32, 32, 32, 280, 288, 280, 288, 192, 104, 192, 104, 152, 216, 152, 216, 104, 288, 104, 288, 0)
+
+[node name="LevelName" type="RichTextLabel" parent="." index="3" unique_id=1069033864]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 104.0
+offset_top = 152.0
+offset_right = 288.0
+offset_bottom = 192.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.16862746, 0.14117648, 0.13333334, 1)
+theme_override_fonts/normal_font = ExtResource("3_4l587")
+text = "Use \"Q\" And dash into a wall"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flag" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="1" unique_id=1695842985]
+position = Vector2(264, 72)

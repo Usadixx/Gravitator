@@ -89,14 +89,14 @@ slide_on_ceiling = false
 floor_constant_speed = true
 floor_snap_length = 6.0
 script = ExtResource("1_wn3yd")
-Speed = 150.0
-Acceleration = 800.0
+Speed = 100.0
+Acceleration = 750.0
 AirAcceleration = 850.0
 AirFriction = 400.0
 Friction = 1000.0
 Gravity = 350.0
 JumpVelocity = 150.0
-PunchSpeed = 250.0
+PunchSpeed = 200.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 unique_name_in_owner = true
