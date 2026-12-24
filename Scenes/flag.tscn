@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c7m2ovwasb04y"]
+
+[ext_resource type="Texture2D" uid="uid://bk5gdcfoe6ov1" path="res://Assets/flag.png" id="1_snk6q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_snk6q"]
+radius = 13.0
+
+[node name="Flag" type="Node2D" unique_id=1695842985]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=534489717]
+texture = ExtResource("1_snk6q")
+
+[node name="WinArea" type="Area2D" parent="." unique_id=1246347008]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="WinArea" unique_id=1003495626]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_snk6q")

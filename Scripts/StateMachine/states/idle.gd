@@ -1,6 +1,7 @@
 extends State
 
 func enter() -> void:
+	if BufferTimer.time_left != 0: transition_to.emit("jump"); return
 	animator.play("idle")
 	character.can_punch = true
 

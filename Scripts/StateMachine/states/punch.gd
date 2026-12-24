@@ -4,6 +4,7 @@ extends State
 
 func enter() -> void:
 	animator.play("punch")
+	character.can_face = false
 	character.can_punch = false
 	Duration.start()
 	character.has_gravity = false
@@ -15,8 +16,10 @@ func physics_update(_delta: float) -> void:
 		var new_dir := character.get_wall_normal()
 		character.gravity_dir = -new_dir
 		character.has_gravity = true
+		character.can_face = true
 		transition_to.emit("rebound")
 
 func _on_dash_timeout() -> void:
 	character.has_gravity = true
+	character.can_face = true
 	check_floor()

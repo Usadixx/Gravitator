@@ -15,6 +15,7 @@ class_name Character
 @onready var sprite: AnimatedSprite2D = %Sprite
 
 var can_move : bool = true
+var can_face : bool = true
 var has_gravity : bool = true
 var can_punch : bool = true
 var gravity_dir : Vector2 = Vector2.DOWN:
@@ -33,8 +34,7 @@ func _ready() -> void:
 	jumps = JumpAmount
 
 func _physics_process(delta: float) -> void:
-	print(gravity_dir)
-	sprite.flip_h = face_dir < 0
+	if can_face: sprite.flip_h = face_dir < 0
 	rotation = lerp_angle(rotation, gravity_dir.angle() - PI / 2, 5 * delta)
 	if !is_on_floor() and has_gravity: apply_gravity(delta)
 	if can_move: move_and_slide()

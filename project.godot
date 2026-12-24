@@ -10,22 +10,26 @@ config_version=5
 
 [application]
 
-config/name="Stars-Aligned"
+config/name="Gravitator"
 run/main_scene="uid://b63aepiy8e3oi"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=640
+window/size/viewport_width=320
 window/size/viewport_height=320
-window/size/window_width_override=1280
-window/size/window_height_override=640
+window/size/window_width_override=960
+window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[gui]
+
+theme/custom_font="uid://dq7l1faabaovf"
 
 [input]
 
@@ -166,3 +170,4 @@ textures/canvas_textures/default_texture_filter=0
 textures/canvas_textures/default_texture_repeat=1
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

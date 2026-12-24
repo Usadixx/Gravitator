@@ -1,6 +1,7 @@
 extends Node
 class_name State
 
+@export var BufferTimer : Timer
 @export var Jump : State
 @export var Action : State
 
@@ -18,6 +19,7 @@ func physics_update(_delta: float) -> void: pass
 func handle_input(event : InputEvent) -> void: basic_states(event)
 
 func basic_states(event : InputEvent):
+	if Input.is_action_just_pressed("jump") and BufferTimer.is_stopped() and character.jumps == 0: BufferTimer.start()
 	if event.is_action_pressed("jump") and Jump and character.jumps > 0: transition_to.emit(Jump.name)
 	if event.is_action_pressed("action") and Action and character.can_punch: transition_to.emit(Action.name)
 

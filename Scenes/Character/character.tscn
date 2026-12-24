@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c41r7yap4pbvv" path="res://Assets/punch.png" id="5_h82ei"]
 [ext_resource type="Script" uid="uid://btkr40ooox6ik" path="res://Scripts/StateMachine/states/move.gd" id="5_v2un5"]
 [ext_resource type="Script" uid="uid://dvutuocgp2v2p" path="res://Scripts/StateMachine/states/jump.gd" id="6_8trwl"]
+[ext_resource type="Texture2D" uid="uid://do6bk6f0ak7av" path="res://Assets/rebound.png" id="6_bj41f"]
 [ext_resource type="Script" uid="uid://cv1e081fiynyt" path="res://Scripts/StateMachine/states/fall.gd" id="7_w164h"]
 [ext_resource type="Script" uid="uid://bbqcjpd2yo031" path="res://Scripts/StateMachine/states/punch.gd" id="8_v73fc"]
 [ext_resource type="Script" uid="uid://prxhqmqbg6i6" path="res://Scripts/StateMachine/states/rebound.gd" id="12_ns4aq"]
@@ -69,11 +70,18 @@ animations = [{
 "loop": 1,
 "name": &"punch",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_bj41f")
+}],
+"loop": 1,
+"name": &"rebound",
+"speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_57qmd"]
-radius = 2.0
-height = 8.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bj41f"]
+size = Vector2(6, 7)
 
 [node name="Character" type="CharacterBody2D" unique_id=1014948947]
 collision_layer = 2
@@ -88,16 +96,22 @@ AirFriction = 400.0
 Friction = 1000.0
 Gravity = 350.0
 JumpVelocity = 150.0
-PunchSpeed = 350.0
+PunchSpeed = 250.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"jump"
+animation = &"idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
-shape = SubResource("CapsuleShape2D_57qmd")
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_bj41f")
 debug_color = Color(0.3925731, 0.5197111, 0.8497754, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=1036291466]
+process_callback = 0
+wait_time = 0.25
+one_shot = true
 
 [node name="StateMachine" type="Node" parent="." unique_id=53573733 node_paths=PackedStringArray("character", "animator", "starting_state")]
 script = ExtResource("2_isa4f")
@@ -106,38 +120,43 @@ animator = NodePath("../Sprite")
 starting_state = NodePath("Idle")
 metadata/_custom_type_script = "uid://m2n7jpesk2ul"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("Jump")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=716045669 node_paths=PackedStringArray("BufferTimer", "Jump")]
 script = ExtResource("4_wn3yd")
+BufferTimer = NodePath("../../Timer")
 Jump = NodePath("../Jump")
 
-[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("Jump")]
+[node name="Move" type="Node" parent="StateMachine" unique_id=1875592383 node_paths=PackedStringArray("BufferTimer", "Jump")]
 script = ExtResource("5_v2un5")
+BufferTimer = NodePath("../../Timer")
 Jump = NodePath("../Jump")
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("Jump", "Action")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=1589704635 node_paths=PackedStringArray("BufferTimer", "Jump", "Action")]
 script = ExtResource("6_8trwl")
+BufferTimer = NodePath("../../Timer")
 Jump = NodePath(".")
 Action = NodePath("../Punch")
 
-[node name="Fall" type="Node" parent="StateMachine" unique_id=1730593150 node_paths=PackedStringArray("Jump", "Action")]
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1730593150 node_paths=PackedStringArray("BufferTimer", "Jump", "Action")]
 script = ExtResource("7_w164h")
+BufferTimer = NodePath("../../Timer")
 Jump = NodePath("../Jump")
 Action = NodePath("../Punch")
 
-[node name="Punch" type="Node" parent="StateMachine" unique_id=77096016 node_paths=PackedStringArray("Duration")]
+[node name="Punch" type="Node" parent="StateMachine" unique_id=77096016 node_paths=PackedStringArray("Duration", "BufferTimer")]
 script = ExtResource("8_v73fc")
 Duration = NodePath("Timer")
+BufferTimer = NodePath("../../Timer")
 
 [node name="Timer" type="Timer" parent="StateMachine/Punch" unique_id=156918613]
 wait_time = 0.35
 one_shot = true
 
-[node name="Rebound" type="Node" parent="StateMachine" unique_id=255924188]
+[node name="Rebound" type="Node" parent="StateMachine" unique_id=255924188 node_paths=PackedStringArray("BufferTimer")]
 script = ExtResource("12_ns4aq")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2109032523]
+BufferTimer = NodePath("../../Timer")
 
 [node name="Label" type="Label" parent="." unique_id=488375696]
+visible = false
 offset_left = -17.0
 offset_top = -29.0
 offset_right = 23.0
