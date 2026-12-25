@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b5gptbrs40ytr"]
+
+[ext_resource type="PackedScene" uid="uid://7snpkg7il048" path="res://Scenes/levels/template.tscn" id="1_c0xnt"]
+[ext_resource type="PackedScene" uid="uid://bb1xpfs7tjvje" path="res://Scenes/main_menu.tscn" id="2_8ypag"]
+[ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="2_l6lgc"]
+[ext_resource type="Script" uid="uid://dkak2nrv8fa4i" path="res://Scripts/death.gd" id="3_8v8v2"]
+
+[node name="Bonus" unique_id=1840595191 instance=ExtResource("1_c0xnt")]
+level_name = "Bonus - Victory Lap"
+next_level = ExtResource("2_8ypag")
+
+[node name="LevelTimer" parent="." index="0" unique_id=680318443]
+wait_time = 0.001
+autostart = false
+
+[node name="Tutorial" type="RichTextLabel" parent="." index="3" unique_id=2135317984]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 80.0
+offset_top = 104.0
+offset_right = 240.0
+offset_bottom = 160.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.79607844, 0.7764706, 0.74509805, 1)
+theme_override_fonts/normal_font = ExtResource("2_l6lgc")
+theme_override_font_sizes/normal_font_size = 18
+text = "THANK YOU FOR PLAYING!!!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Death" type="RichTextLabel" parent="." index="4" unique_id=1568084604]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 112.0
+offset_top = 160.0
+offset_right = 208.0
+offset_bottom = 184.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.79607844, 0.7764706, 0.74509805, 1)
+theme_override_fonts/normal_font = ExtResource("2_l6lgc")
+theme_override_font_sizes/normal_font_size = 12
+text = "You have died 0 times"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_8v8v2")
+
+[node name="Character" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="0" unique_id=1014948947]
+position = Vector2(159, 276)
+
+[node name="Flag" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="1" unique_id=1695842985]
+position = Vector2(160, 64)
+
+[node name="Time" parent="CanvasLayer" parent_id_path=PackedInt32Array(1550671536) index="0" unique_id=792675780]
+visible = false

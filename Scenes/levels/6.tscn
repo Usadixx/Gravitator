@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://b8gqyuuuy2wc3"]
+
+[ext_resource type="PackedScene" uid="uid://7snpkg7il048" path="res://Scenes/levels/template.tscn" id="1_2uh0a"]
+[ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="2_5o82t"]
+[ext_resource type="PackedScene" uid="uid://cytmqpo2lrtd0" path="res://Scenes/levels/7.tscn" id="2_rtc6j"]
+[ext_resource type="PackedScene" uid="uid://rask7dyao78j" path="res://Scenes/spikes.tscn" id="3_elh38"]
+
+[node name="6" unique_id=1840595191 instance=ExtResource("1_2uh0a")]
+level_name = "6 - Circus Trick"
+next_level = ExtResource("2_rtc6j")
+
+[node name="Level" parent="." index="1" unique_id=1371131098]
+polygon = PackedVector2Array(320, 0, 320, 320, 0, 320, 0, 0, 288, 0, 288, 32, 32, 32, 32, 136, 256, 136, 256, 176, 184, 176, 184, 192, 144, 192, 144, 176, 32, 176, 32, 240, 96, 240, 96, 280, 144, 280, 144, 224, 184, 224, 184, 240, 208, 240, 208, 280, 288, 280, 288, 104, 80, 104, 80, 80, 288, 80, 288, 0)
+
+[node name="Tutorial" type="RichTextLabel" parent="." index="3" unique_id=1212702950]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 32.0
+offset_top = 136.0
+offset_right = 208.0
+offset_bottom = 172.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.16862746, 0.14117648, 0.13333334, 1)
+theme_override_fonts/normal_font = ExtResource("2_5o82t")
+text = "You can jump after your dash!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Character" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="0" unique_id=1014948947]
+position = Vector2(256, 76)
+
+[node name="Flag" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="1" unique_id=1695842985]
+position = Vector2(56, 224)
+
+[node name="Spikes" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="2" unique_id=1536726047 instance=ExtResource("3_elh38")]
+
+[node name="Spikes" parent="Objects/Spikes" index="2" unique_id=1567734481 instance=ExtResource("3_elh38")]
+position = Vector2(148, 220)
+metadata/_scene_painted = true
+
+[node name="Spikes2" parent="Objects/Spikes" index="3" unique_id=1036972812 instance=ExtResource("3_elh38")]
+position = Vector2(156, 220)
+metadata/_scene_painted = true
+
+[node name="Spikes3" parent="Objects/Spikes" index="4" unique_id=236314264 instance=ExtResource("3_elh38")]
+position = Vector2(164, 220)
+metadata/_scene_painted = true
+
+[node name="Spikes4" parent="Objects/Spikes" index="5" unique_id=797539673 instance=ExtResource("3_elh38")]
+position = Vector2(172, 220)
+metadata/_scene_painted = true
+
+[node name="Spikes5" parent="Objects/Spikes" index="6" unique_id=1067787803 instance=ExtResource("3_elh38")]
+position = Vector2(180, 220)
+metadata/_scene_painted = true
+
+[node name="Spikes6" parent="Objects/Spikes" index="7" unique_id=1431619756 instance=ExtResource("3_elh38")]
+position = Vector2(100, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes7" parent="Objects/Spikes" index="8" unique_id=898430127 instance=ExtResource("3_elh38")]
+position = Vector2(108, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes8" parent="Objects/Spikes" index="9" unique_id=1592236230 instance=ExtResource("3_elh38")]
+position = Vector2(116, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes9" parent="Objects/Spikes" index="10" unique_id=1472898936 instance=ExtResource("3_elh38")]
+position = Vector2(124, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes10" parent="Objects/Spikes" index="11" unique_id=1234931715 instance=ExtResource("3_elh38")]
+position = Vector2(132, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes11" parent="Objects/Spikes" index="12" unique_id=86856298 instance=ExtResource("3_elh38")]
+position = Vector2(140, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes12" parent="Objects/Spikes" index="13" unique_id=1062641522 instance=ExtResource("3_elh38")]
+position = Vector2(140, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes13" parent="Objects/Spikes" index="14" unique_id=1655114532 instance=ExtResource("3_elh38")]
+position = Vector2(132, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes14" parent="Objects/Spikes" index="15" unique_id=700082716 instance=ExtResource("3_elh38")]
+position = Vector2(124, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes15" parent="Objects/Spikes" index="16" unique_id=2045668901 instance=ExtResource("3_elh38")]
+position = Vector2(116, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes16" parent="Objects/Spikes" index="17" unique_id=1644423694 instance=ExtResource("3_elh38")]
+position = Vector2(108, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes17" parent="Objects/Spikes" index="18" unique_id=1831450709 instance=ExtResource("3_elh38")]
+position = Vector2(100, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes18" parent="Objects/Spikes" index="19" unique_id=923990742 instance=ExtResource("3_elh38")]
+position = Vector2(92, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes19" parent="Objects/Spikes" index="20" unique_id=232395909 instance=ExtResource("3_elh38")]
+position = Vector2(84, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes20" parent="Objects/Spikes" index="21" unique_id=133799350 instance=ExtResource("3_elh38")]
+position = Vector2(76, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes21" parent="Objects/Spikes" index="22" unique_id=171437242 instance=ExtResource("3_elh38")]
+position = Vector2(68, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes22" parent="Objects/Spikes" index="23" unique_id=1183767777 instance=ExtResource("3_elh38")]
+position = Vector2(60, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes23" parent="Objects/Spikes" index="24" unique_id=377263429 instance=ExtResource("3_elh38")]
+position = Vector2(52, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes24" parent="Objects/Spikes" index="25" unique_id=2097331373 instance=ExtResource("3_elh38")]
+position = Vector2(44, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes25" parent="Objects/Spikes" index="26" unique_id=935311847 instance=ExtResource("3_elh38")]
+position = Vector2(36, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes26" parent="Objects/Spikes" index="27" unique_id=599062583 instance=ExtResource("3_elh38")]
+position = Vector2(188, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes27" parent="Objects/Spikes" index="28" unique_id=1987689434 instance=ExtResource("3_elh38")]
+position = Vector2(196, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes28" parent="Objects/Spikes" index="29" unique_id=452670863 instance=ExtResource("3_elh38")]
+position = Vector2(204, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes29" parent="Objects/Spikes" index="30" unique_id=1383975972 instance=ExtResource("3_elh38")]
+position = Vector2(188, 236)
+metadata/_scene_painted = true
+
+[node name="Spikes30" parent="Objects/Spikes" index="31" unique_id=610637033 instance=ExtResource("3_elh38")]
+position = Vector2(196, 236)
+metadata/_scene_painted = true
+
+[node name="Spikes31" parent="Objects/Spikes" index="32" unique_id=329360331 instance=ExtResource("3_elh38")]
+position = Vector2(204, 236)
+metadata/_scene_painted = true
+
+[node name="Spikes32" parent="Objects/Spikes" index="33" unique_id=1991099925 instance=ExtResource("3_elh38")]
+position = Vector2(212, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes33" parent="Objects/Spikes" index="34" unique_id=918512481 instance=ExtResource("3_elh38")]
+position = Vector2(220, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes34" parent="Objects/Spikes" index="35" unique_id=1403552310 instance=ExtResource("3_elh38")]
+position = Vector2(228, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes35" parent="Objects/Spikes" index="36" unique_id=1928939040 instance=ExtResource("3_elh38")]
+position = Vector2(236, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes40" parent="Objects/Spikes" index="37" unique_id=928232187 instance=ExtResource("3_elh38")]
+position = Vector2(268, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes41" parent="Objects/Spikes" index="38" unique_id=1959849186 instance=ExtResource("3_elh38")]
+position = Vector2(276, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes42" parent="Objects/Spikes" index="39" unique_id=808866246 instance=ExtResource("3_elh38")]
+position = Vector2(284, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes43" parent="Objects/Spikes" index="40" unique_id=1447926794 instance=ExtResource("3_elh38")]
+position = Vector2(260, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes44" parent="Objects/Spikes" index="41" unique_id=1491626536 instance=ExtResource("3_elh38")]
+position = Vector2(252, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes45" parent="Objects/Spikes" index="42" unique_id=1448817392 instance=ExtResource("3_elh38")]
+position = Vector2(244, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes36" parent="Objects/Spikes" index="43" unique_id=370067637 instance=ExtResource("3_elh38")]
+position = Vector2(204, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes37" parent="Objects/Spikes" index="44" unique_id=1024251390 instance=ExtResource("3_elh38")]
+position = Vector2(196, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes38" parent="Objects/Spikes" index="45" unique_id=1123066055 instance=ExtResource("3_elh38")]
+position = Vector2(188, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes46" parent="Objects/Spikes" index="46" unique_id=2079353922 instance=ExtResource("3_elh38")]
+position = Vector2(124, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes47" parent="Objects/Spikes" index="47" unique_id=808688618 instance=ExtResource("3_elh38")]
+position = Vector2(116, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes48" parent="Objects/Spikes" index="48" unique_id=1540095971 instance=ExtResource("3_elh38")]
+position = Vector2(108, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes49" parent="Objects/Spikes" index="49" unique_id=1701389439 instance=ExtResource("3_elh38")]
+position = Vector2(132, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes50" parent="Objects/Spikes" index="50" unique_id=1835429034 instance=ExtResource("3_elh38")]
+position = Vector2(140, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes51" parent="Objects/Spikes" index="51" unique_id=1776217607 instance=ExtResource("3_elh38")]
+position = Vector2(212, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes39" parent="Objects/Spikes" index="52" unique_id=1053987822 instance=ExtResource("3_elh38")]
+position = Vector2(220, 76)
+metadata/_scene_painted = true
+
+[node name="Spikes52" parent="Objects/Spikes" index="53" unique_id=1681535632 instance=ExtResource("3_elh38")]
+position = Vector2(148, 132)
+metadata/_scene_painted = true
+
+[node name="Spikes53" parent="Objects/Spikes" index="54" unique_id=24772139 instance=ExtResource("3_elh38")]
+position = Vector2(156, 132)
+metadata/_scene_painted = true
+
+[node name="Spikes54" parent="Objects/Spikes" index="55" unique_id=2074460510 instance=ExtResource("3_elh38")]
+position = Vector2(164, 132)
+metadata/_scene_painted = true
+
+[node name="Spikes55" parent="Objects/Spikes" index="56" unique_id=1018192142 instance=ExtResource("3_elh38")]
+position = Vector2(172, 132)
+metadata/_scene_painted = true
+
+[node name="Spikes56" parent="Objects/Spikes" index="57" unique_id=1559716685 instance=ExtResource("3_elh38")]
+position = Vector2(180, 132)
+metadata/_scene_painted = true
+
+[node name="Spikes57" parent="Objects/Spikes" index="58" unique_id=170376322 instance=ExtResource("3_elh38")]
+position = Vector2(148, 196)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes58" parent="Objects/Spikes" index="59" unique_id=1903111296 instance=ExtResource("3_elh38")]
+position = Vector2(156, 196)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes59" parent="Objects/Spikes" index="60" unique_id=1931202495 instance=ExtResource("3_elh38")]
+position = Vector2(164, 196)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes60" parent="Objects/Spikes" index="61" unique_id=2064296044 instance=ExtResource("3_elh38")]
+position = Vector2(172, 196)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes61" parent="Objects/Spikes" index="62" unique_id=347369331 instance=ExtResource("3_elh38")]
+position = Vector2(180, 196)
+rotation = 3.1415927
+metadata/_scene_painted = true

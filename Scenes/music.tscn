@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dwbsqnjcdsah6"]
+
+[ext_resource type="AudioStream" uid="uid://b8qarkw7c13jx" path="res://Super Mario Land 2 - Star Maze MIDI Remix.mp3" id="1_fbmny"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1391970867]
+stream = ExtResource("1_fbmny")
+volume_db = -10.0
+pitch_scale = 1.01
+autoplay = true
+parameters/looping = true

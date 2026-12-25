@@ -1,0 +1,340 @@
+[gd_scene format=3 uid="uid://cytmqpo2lrtd0"]
+
+[ext_resource type="PackedScene" uid="uid://7snpkg7il048" path="res://Scenes/levels/template.tscn" id="1_refa7"]
+[ext_resource type="PackedScene" uid="uid://rask7dyao78j" path="res://Scenes/spikes.tscn" id="2_m5lnb"]
+[ext_resource type="PackedScene" uid="uid://ddm83syexm0f8" path="res://Scenes/levels/8.tscn" id="2_to1nj"]
+
+[node name="7" unique_id=1840595191 instance=ExtResource("1_refa7")]
+level_name = "7 - Needle Drop"
+next_level = ExtResource("2_to1nj")
+
+[node name="Level" parent="." index="1" unique_id=1371131098]
+polygon = PackedVector2Array(320, 0, 320, 320, 0, 320, 0, 0, 288, 0, 288, 32, 128, 32, 128, 40, 96, 40, 96, 32, 32, 32, 32, 72, 96, 72, 96, 64, 128, 64, 128, 88, 96, 88, 96, 128, 72, 128, 72, 88, 32, 88, 32, 216, 64, 216, 64, 280, 128, 280, 128, 256, 192, 256, 192, 280, 288, 280, 288, 176, 224, 176, 224, 96, 248, 96, 248, 136, 288, 136, 288, 96, 288, 0)
+
+[node name="Flag" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="1" unique_id=1695842985]
+position = Vector2(48, 55)
+
+[node name="Spikes9" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="2" unique_id=1536726047 instance=ExtResource("2_m5lnb")]
+position = Vector2(124, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes10" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="3" unique_id=602200850 instance=ExtResource("2_m5lnb")]
+position = Vector2(116, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes11" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="4" unique_id=1852708232 instance=ExtResource("2_m5lnb")]
+position = Vector2(108, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes12" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="5" unique_id=1500702806 instance=ExtResource("2_m5lnb")]
+position = Vector2(100, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes13" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="6" unique_id=2023372922 instance=ExtResource("2_m5lnb")]
+position = Vector2(92, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes14" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="7" unique_id=1439903442 instance=ExtResource("2_m5lnb")]
+position = Vector2(84, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes15" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="8" unique_id=1304690776 instance=ExtResource("2_m5lnb")]
+position = Vector2(76, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes16" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="9" unique_id=615597380 instance=ExtResource("2_m5lnb")]
+position = Vector2(68, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes17" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="10" unique_id=1380412341 instance=ExtResource("2_m5lnb")]
+position = Vector2(228, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes18" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="11" unique_id=1408232840 instance=ExtResource("2_m5lnb")]
+position = Vector2(236, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes19" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="12" unique_id=950357693 instance=ExtResource("2_m5lnb")]
+position = Vector2(244, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes20" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="13" unique_id=43898549 instance=ExtResource("2_m5lnb")]
+position = Vector2(252, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes21" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="14" unique_id=1625795422 instance=ExtResource("2_m5lnb")]
+position = Vector2(260, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes22" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="15" unique_id=648292752 instance=ExtResource("2_m5lnb")]
+position = Vector2(268, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes23" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="16" unique_id=1575560163 instance=ExtResource("2_m5lnb")]
+position = Vector2(276, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes24" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="17" unique_id=379723839 instance=ExtResource("2_m5lnb")]
+position = Vector2(284, 180)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes25" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="18" unique_id=871315810 instance=ExtResource("2_m5lnb")]
+position = Vector2(196, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes26" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="19" unique_id=1084632238 instance=ExtResource("2_m5lnb")]
+position = Vector2(204, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes27" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="20" unique_id=2022098422 instance=ExtResource("2_m5lnb")]
+position = Vector2(212, 276)
+metadata/_scene_painted = true
+
+[node name="Spikes28" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="21" unique_id=1043688883 instance=ExtResource("2_m5lnb")]
+position = Vector2(60, 212)
+metadata/_scene_painted = true
+
+[node name="Spikes29" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="22" unique_id=510764172 instance=ExtResource("2_m5lnb")]
+position = Vector2(52, 212)
+metadata/_scene_painted = true
+
+[node name="Spikes30" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="23" unique_id=583211788 instance=ExtResource("2_m5lnb")]
+position = Vector2(44, 212)
+metadata/_scene_painted = true
+
+[node name="Spikes31" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="24" unique_id=71996739 instance=ExtResource("2_m5lnb")]
+position = Vector2(36, 212)
+metadata/_scene_painted = true
+
+[node name="Spikes32" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="25" unique_id=1088141373 instance=ExtResource("2_m5lnb")]
+position = Vector2(76, 132)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes33" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="26" unique_id=1563323568 instance=ExtResource("2_m5lnb")]
+position = Vector2(84, 132)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes34" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="27" unique_id=541953570 instance=ExtResource("2_m5lnb")]
+position = Vector2(92, 132)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes35" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="28" unique_id=1205582416 instance=ExtResource("2_m5lnb")]
+position = Vector2(228, 92)
+metadata/_scene_painted = true
+
+[node name="Spikes36" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="29" unique_id=97825480 instance=ExtResource("2_m5lnb")]
+position = Vector2(236, 92)
+metadata/_scene_painted = true
+
+[node name="Spikes37" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="30" unique_id=1565875200 instance=ExtResource("2_m5lnb")]
+position = Vector2(244, 92)
+metadata/_scene_painted = true
+
+[node name="Spikes38" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="31" unique_id=1356418083 instance=ExtResource("2_m5lnb")]
+position = Vector2(132, 76)
+rotation = 1.5707964
+metadata/_scene_painted = true
+
+[node name="Spikes39" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="32" unique_id=93542516 instance=ExtResource("2_m5lnb")]
+position = Vector2(132, 84)
+rotation = 1.5707964
+metadata/_scene_painted = true
+
+[node name="Spikes40" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="33" unique_id=1265122964 instance=ExtResource("2_m5lnb")]
+position = Vector2(132, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes42" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="34" unique_id=1039843949 instance=ExtResource("2_m5lnb")]
+position = Vector2(92, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes43" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="35" unique_id=1432337507 instance=ExtResource("2_m5lnb")]
+position = Vector2(84, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes44" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="36" unique_id=134143501 instance=ExtResource("2_m5lnb")]
+position = Vector2(76, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes45" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="37" unique_id=155248795 instance=ExtResource("2_m5lnb")]
+position = Vector2(68, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes46" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="38" unique_id=197032290 instance=ExtResource("2_m5lnb")]
+position = Vector2(60, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes47" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="39" unique_id=119653936 instance=ExtResource("2_m5lnb")]
+position = Vector2(52, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes48" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="40" unique_id=2087671524 instance=ExtResource("2_m5lnb")]
+position = Vector2(44, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes49" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="41" unique_id=559778399 instance=ExtResource("2_m5lnb")]
+position = Vector2(36, 36)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes50" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="42" unique_id=1690031479 instance=ExtResource("2_m5lnb")]
+position = Vector2(84, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes51" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="43" unique_id=320977585 instance=ExtResource("2_m5lnb")]
+position = Vector2(76, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes52" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="44" unique_id=310407434 instance=ExtResource("2_m5lnb")]
+position = Vector2(68, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes53" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="45" unique_id=1682640160 instance=ExtResource("2_m5lnb")]
+position = Vector2(60, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes54" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="46" unique_id=1815456479 instance=ExtResource("2_m5lnb")]
+position = Vector2(52, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes55" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="47" unique_id=1729056722 instance=ExtResource("2_m5lnb")]
+position = Vector2(44, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes56" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="48" unique_id=884675273 instance=ExtResource("2_m5lnb")]
+position = Vector2(36, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes57" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="49" unique_id=1530682329 instance=ExtResource("2_m5lnb")]
+position = Vector2(92, 68)
+metadata/_scene_painted = true
+
+[node name="Spikes58" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="50" unique_id=1633139891 instance=ExtResource("2_m5lnb")]
+position = Vector2(100, 60)
+metadata/_scene_painted = true
+
+[node name="Spikes59" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="51" unique_id=1869040516 instance=ExtResource("2_m5lnb")]
+position = Vector2(108, 60)
+metadata/_scene_painted = true
+
+[node name="Spikes60" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="52" unique_id=1813015950 instance=ExtResource("2_m5lnb")]
+position = Vector2(116, 60)
+metadata/_scene_painted = true
+
+[node name="Spikes61" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="53" unique_id=1799723318 instance=ExtResource("2_m5lnb")]
+position = Vector2(124, 60)
+metadata/_scene_painted = true
+
+[node name="Spikes5" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="54" unique_id=714454993 instance=ExtResource("2_m5lnb")]
+position = Vector2(124, 44)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes6" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="55" unique_id=151129075 instance=ExtResource("2_m5lnb")]
+position = Vector2(116, 44)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes7" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="56" unique_id=854068683 instance=ExtResource("2_m5lnb")]
+position = Vector2(108, 44)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes8" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="57" unique_id=1290201365 instance=ExtResource("2_m5lnb")]
+position = Vector2(100, 44)
+rotation = 3.1415927
+metadata/_scene_painted = true
+
+[node name="Spikes2" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="58" unique_id=313780521 instance=ExtResource("2_m5lnb")]
+position = Vector2(132, 68)
+rotation = 1.5707964
+metadata/_scene_painted = true
+
+[node name="Spikes" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="59" unique_id=2070729536 instance=ExtResource("2_m5lnb")]
+position = Vector2(140, 36)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes3" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="60" unique_id=919608050 instance=ExtResource("2_m5lnb")]
+position = Vector2(148, 36)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes4" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="61" unique_id=527951894 instance=ExtResource("2_m5lnb")]
+position = Vector2(156, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes41" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="62" unique_id=72977889 instance=ExtResource("2_m5lnb")]
+position = Vector2(164, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes62" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="63" unique_id=36702489 instance=ExtResource("2_m5lnb")]
+position = Vector2(172, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes63" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="64" unique_id=1437962823 instance=ExtResource("2_m5lnb")]
+position = Vector2(180, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes64" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="65" unique_id=1644801610 instance=ExtResource("2_m5lnb")]
+position = Vector2(188, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes65" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="66" unique_id=1036975226 instance=ExtResource("2_m5lnb")]
+position = Vector2(196, 36.000004)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes66" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="67" unique_id=1115425814 instance=ExtResource("2_m5lnb")]
+position = Vector2(204, 36.000008)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes67" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="68" unique_id=1930059606 instance=ExtResource("2_m5lnb")]
+position = Vector2(212, 36.000008)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes68" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="69" unique_id=169435922 instance=ExtResource("2_m5lnb")]
+position = Vector2(220, 36.000008)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes69" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="70" unique_id=345928909 instance=ExtResource("2_m5lnb")]
+position = Vector2(228, 36.000008)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes70" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="71" unique_id=904654084 instance=ExtResource("2_m5lnb")]
+position = Vector2(236, 36.000008)
+rotation = -3.1415925
+metadata/_scene_painted = true
+
+[node name="Spikes71" parent="Objects" parent_id_path=PackedInt32Array(1962740519) index="72" unique_id=1526057392 instance=ExtResource("2_m5lnb")]
+position = Vector2(244, 36.00001)
+rotation = -3.1415925
+metadata/_scene_painted = true

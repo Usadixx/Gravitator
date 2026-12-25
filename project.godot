@@ -15,13 +15,18 @@ run/main_scene="uid://bb1xpfs7tjvje"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Counter="*uid://2qnrw4funffu"
+Music="*uid://dwbsqnjcdsah6"
+
 [display]
 
 window/size/viewport_width=320
 window/size/viewport_height=320
 window/size/window_width_override=960
 window/size/window_height_override=960
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 
 [editor_plugins]
 
@@ -29,7 +34,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 [gui]
 
-theme/custom_font="uid://dq7l1faabaovf"
+theme/custom_font="uid://bwnl7rgiwfa1c"
 
 [input]
 

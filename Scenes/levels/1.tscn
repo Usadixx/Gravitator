@@ -15,7 +15,7 @@ autostart = false
 [node name="Level" parent="." index="1" unique_id=1371131098]
 polygon = PackedVector2Array(320, 0, 320, 320, 0, 320, 0, 0, 288, 0, 288, 32, 32, 32, 32, 280, 288, 280, 288, 192, 104, 192, 104, 152, 216, 152, 216, 104, 288, 104, 288, 0)
 
-[node name="LevelName" type="RichTextLabel" parent="." index="3" unique_id=1069033864]
+[node name="Tutorial" type="RichTextLabel" parent="." index="3" unique_id=1069033864]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

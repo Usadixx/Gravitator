@@ -2,13 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dgaf27b1jvarx" path="res://Scenes/Character/character.tscn" id="1_m5qqs"]
 [ext_resource type="Script" uid="uid://bm64loe18j2lq" path="res://Scripts/template.gd" id="1_y8a4y"]
-[ext_resource type="PackedScene" uid="uid://bb1xpfs7tjvje" path="res://Scenes/main_menu.tscn" id="2_dpwou"]
 [ext_resource type="PackedScene" uid="uid://c7m2ovwasb04y" path="res://Scenes/flag.tscn" id="3_7ojtj"]
 [ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="6_d24ly"]
 
 [node name="Template" type="Node2D" unique_id=1840595191]
 script = ExtResource("1_y8a4y")
-next_level = ExtResource("2_dpwou")
 
 [node name="LevelTimer" type="Timer" parent="." unique_id=680318443]
 unique_name_in_owner = true
@@ -51,6 +49,7 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/default_color = Color(0.16862746, 0.14117648, 0.13333334, 1)
+theme_override_fonts/normal_font = ExtResource("6_d24ly")
 theme_override_font_sizes/normal_font_size = 25
 text = "15"
 fit_content = true

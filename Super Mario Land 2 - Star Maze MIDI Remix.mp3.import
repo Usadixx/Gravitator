@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b8qarkw7c13jx"
+path="res://.godot/imported/Super Mario Land 2 - Star Maze MIDI Remix.mp3-fbc0c418d877cc5bec0e03e03bab4c21.mp3str"
+
+[deps]
+
+source_file="res://Super Mario Land 2 - Star Maze MIDI Remix.mp3"
+dest_files=["res://.godot/imported/Super Mario Land 2 - Star Maze MIDI Remix.mp3-fbc0c418d877cc5bec0e03e03bab4c21.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -81,7 +81,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bj41f"]
-size = Vector2(6, 7)
+size = Vector2(6, 6)
 
 [node name="Character" type="CharacterBody2D" unique_id=1014948947]
 collision_layer = 2
@@ -94,9 +94,9 @@ Acceleration = 750.0
 AirAcceleration = 850.0
 AirFriction = 400.0
 Friction = 1000.0
-Gravity = 350.0
+Gravity = 300.0
 JumpVelocity = 150.0
-PunchSpeed = 200.0
+PunchSpeed = 125.0
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=579305524]
 unique_name_in_owner = true
@@ -104,7 +104,7 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1654161815]
-position = Vector2(0, 0.5)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_bj41f")
 debug_color = Color(0.3925731, 0.5197111, 0.8497754, 0.41960785)
 
@@ -156,7 +156,6 @@ script = ExtResource("12_ns4aq")
 BufferTimer = NodePath("../../Timer")
 
 [node name="Label" type="Label" parent="." unique_id=488375696]
-visible = false
 offset_left = -17.0
 offset_top = -29.0
 offset_right = 23.0

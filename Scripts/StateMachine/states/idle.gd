@@ -8,5 +8,4 @@ func enter() -> void:
 func physics_update(_delta: float) -> void:
 	if character.dir == 0:
 		character.velocity = character.velocity.move_toward(character.velocity.slide(character.right_dir), character.Friction * _delta)
-	else:
-		transition_to.emit("move")
+	check_floor()
