@@ -1,13 +1,11 @@
 [gd_scene format=3 uid="uid://b5gptbrs40ytr"]
 
 [ext_resource type="PackedScene" uid="uid://7snpkg7il048" path="res://Scenes/levels/template.tscn" id="1_c0xnt"]
-[ext_resource type="PackedScene" uid="uid://bb1xpfs7tjvje" path="res://Scenes/main_menu.tscn" id="2_8ypag"]
 [ext_resource type="FontFile" uid="uid://bwnl7rgiwfa1c" path="res://Tiny5Duo-Regular.ttf" id="2_l6lgc"]
 [ext_resource type="Script" uid="uid://dkak2nrv8fa4i" path="res://Scripts/death.gd" id="3_8v8v2"]
 
 [node name="Bonus" unique_id=1840595191 instance=ExtResource("1_c0xnt")]
-level_name = "Bonus - Victory Lap"
-next_level = ExtResource("2_8ypag")
+level_name = "0 - Victory Lap"
 
 [node name="LevelTimer" parent="." index="0" unique_id=680318443]
 wait_time = 0.001
@@ -38,11 +36,11 @@ anchor_right = 0.5
 offset_left = 112.0
 offset_top = 160.0
 offset_right = 208.0
-offset_bottom = 184.0
+offset_bottom = 192.0
 grow_horizontal = 2
 theme_override_colors/default_color = Color(0.79607844, 0.7764706, 0.74509805, 1)
 theme_override_fonts/normal_font = ExtResource("2_l6lgc")
-theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/normal_font_size = 11
 text = "You have died 0 times"
 fit_content = true
 scroll_active = false

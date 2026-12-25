@@ -21,4 +21,7 @@ func _on_level_timer_timeout() -> void:
 	get_tree().call_deferred("reload_current_scene")
 
 func _on_flag_win() -> void:
-	get_tree().call_deferred("change_scene_to_packed", next_level)
+	if "0" in level_name:
+		get_tree().call_deferred("change_scene_to_file", "res://Scenes/main_menu.tscn")
+	else:
+		get_tree().call_deferred("change_scene_to_packed", next_level)

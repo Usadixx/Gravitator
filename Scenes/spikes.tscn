@@ -15,7 +15,6 @@ texture = ExtResource("1_a5dqs")
 [node name="LoseArea" type="Area2D" parent="." unique_id=48437727]
 collision_layer = 0
 collision_mask = 2
-monitoring = false
 
 [node name="Collision" type="CollisionShape2D" parent="LoseArea" unique_id=814387834]
 position = Vector2(0, 2.5)

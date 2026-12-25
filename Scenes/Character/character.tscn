@@ -156,6 +156,7 @@ script = ExtResource("12_ns4aq")
 BufferTimer = NodePath("../../Timer")
 
 [node name="Label" type="Label" parent="." unique_id=488375696]
+visible = false
 offset_left = -17.0
 offset_top = -29.0
 offset_right = 23.0
